@@ -1,1 +1,758 @@
-1
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lawatan Teknikal NCD · JKN Kedah</title>
+<meta name="theme-color" content="#0f5c55">
+<style>
+:root{
+  --ink:#16302d; --muted:#5d716e; --line:#dbe5e3; --bg:#f3f7f6; --card:#fff;
+  --brand:#0f5c55; --brand2:#127a70; --soft:#e5f2ef;
+  --good:#1f8a4c; --goodbg:#e3f4ea; --mid:#b86e00; --midbg:#fdf1dc; --bad:#c0392b; --badbg:#fbe6e3;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand2)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 90px}
+header.top{background:var(--brand);color:#fff;padding:12px 0 14px}
+header.top .wrap{padding-bottom:0;display:flex;gap:12px;align-items:center}
+header.top img{height:42px;width:auto;background:#fff;border-radius:6px;padding:2px}
+header.top .org{font-size:11px;letter-spacing:.06em;opacity:.85;text-transform:uppercase}
+header.top h1{font-size:18px;margin:0;font-weight:650}
+.demo-flag{background:#ffd666;color:#5a3d00;font-size:12px;text-align:center;padding:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0}
+.card h2{font-size:16px;margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:13px}
+label.f{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input.t,select.t,textarea.t{width:100%;border:1px solid #c8d6d3;border-radius:9px;padding:9px 11px;background:#fff}
+textarea.t{min-height:76px;resize:vertical}
+input.t:focus,textarea.t:focus,select.t:focus{outline:2px solid #9fd3cb;border-color:var(--brand2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.btn{border:1px solid var(--brand2);background:var(--brand2);color:#fff;border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.chips-in{display:flex;flex-wrap:wrap;gap:6px;border:1px solid #c8d6d3;border-radius:9px;padding:6px;background:#fff;min-height:44px}
+.chips-in span{background:var(--soft);border-radius:20px;padding:4px 6px 4px 11px;font-size:13px;font-weight:600;display:inline-flex;gap:4px;align-items:center}
+.chips-in span b{cursor:pointer;padding:0 6px;color:var(--muted)}
+.chips-in input{border:0;flex:1;min-width:140px;padding:5px;outline:0}
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.prog-grid label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:13px;cursor:pointer}
+.list-item{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+.list-item:first-child{border-top:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;background:var(--soft);color:var(--brand)}
+/* lawatan */
+.vhead{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:10px;border-bottom:1px solid var(--line)}
+.vtitle{font-weight:700;font-size:16px}
+.sync{font-size:12px;border-radius:20px;padding:2px 9px;background:var(--soft);color:var(--brand);white-space:nowrap}
+.sync.pending{background:var(--midbg);color:var(--mid)} .sync.err{background:var(--badbg);color:var(--bad)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer;white-space:nowrap;font-size:13px}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs button i{font-style:normal;font-size:11px;opacity:.8;margin-left:4px}
+.item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;overflow:hidden}
+.item h3{margin:0;font-size:15px;padding:10px 14px;background:#f7fbfa;border-bottom:1px solid var(--line)}
+.item h3 .bil{display:inline-block;min-width:28px;color:var(--brand2)}
+.q{padding:10px 14px;border-top:1px dashed #e6eeec}
+.q:first-of-type{border-top:0}
+.q .lbl{font-weight:600;font-size:14px;margin-bottom:6px;white-space:pre-line}
+.site{display:flex;gap:8px;align-items:flex-start;margin:6px 0;flex-wrap:wrap}
+.site .sn{font-size:12px;font-weight:700;color:var(--muted);min-width:110px;padding-top:7px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.opts button{border:1px solid #c8d6d3;background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;font-size:13px}
+.opts button.sel{font-weight:700}
+.opts button.sel.g{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.opts button.sel.m{background:var(--midbg);border-color:var(--mid);color:var(--mid)}
+.opts button.sel.b{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opts button.sel.n{background:var(--soft);border-color:var(--brand2);color:var(--brand)}
+.opts button.pen{border-style:dashed}
+.opts input.other{flex:1;min-width:150px;border:1px solid #c8d6d3;border-radius:8px;padding:6px 9px}
+.opts input.solo{flex:1;min-width:180px}
+.catatan{background:#fbfdfc;border:1px solid var(--line);border-left:4px solid var(--brand2);border-radius:10px;padding:10px 12px;margin:4px 0 18px}
+.catatan .lbl{font-size:12px;font-weight:700;color:var(--brand);margin-bottom:5px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs a{display:block;width:84px;height:84px;border-radius:8px;overflow:hidden;background:#e8efee;position:relative}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs a span{position:absolute;left:0;right:0;bottom:0;background:#0009;color:#fff;font-size:10px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.dlg>div{background:#fff;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:18px;max-height:90vh;overflow:auto}
+@media(min-width:600px){.dlg{align-items:center}.dlg>div{border-radius:16px}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16302d;color:#fff;padding:9px 16px;border-radius:10px;z-index:60;font-size:14px;max-width:90vw}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{text-align:center;padding:50px 0}
+/* pembentangan */
+body.present{background:#fff;font-size:18px}
+.pv{max-width:1400px;margin:0 auto;padding:16px 26px 80px}
+.pv .ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--brand);padding-bottom:8px}
+.pv h1{font-size:28px;margin:0;color:var(--brand)}
+.pv h2{font-size:24px;margin:18px 0 10px}
+.pv .sub{font-size:18px;color:var(--muted)}
+table.pt{width:100%;border-collapse:collapse;font-size:17px}
+table.pt th,table.pt td{border:1px solid #c9d6d3;padding:7px 9px;vertical-align:top}
+table.pt th{background:var(--brand);color:#fff;font-weight:650}
+table.pt td.v{text-align:center;font-weight:650;white-space:nowrap}
+td.v.g{background:var(--goodbg);color:var(--good)} td.v.m{background:var(--midbg);color:var(--mid)} td.v.b{background:var(--badbg);color:var(--bad)}
+table.pt td.cat{font-size:16px;white-space:pre-line;background:#fbfdfc;min-width:260px}
+.sumgrid td.num{text-align:center;font-weight:700}
+.bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:#eee;min-width:120px}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:16px;font-size:15px;margin:8px 0}
+.legend b{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pnav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:10px;padding:10px}
+.pphotos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pphotos img{height:170px;border-radius:8px}
+@media print{
+  .pnav,.noprint{display:none!important}
+  body.present{font-size:12pt}
+  .slide{display:block!important;page-break-after:always}
+  table.pt{font-size:11pt}
+  @page{size:A4 landscape;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ KONFIGURASI ============ */
+const API_URL = '';            // URL Web App Apps Script (…/exec). Kosong = mod demo.
+const LOGO = 'logo.png';       // letak fail logo JKN Kedah dalam repo (pilihan)
+/* ===================================== */
+
+const QS = new URLSearchParams(location.search);
+const DEMO = !API_URL || QS.has('demo');
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+const BULAN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const fmtD = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${+m[3]} ${BULAN[m[2]-1]} ${m[1]}` : (iso || ''); };
+const DAERAH = ['Kota Setar','Kubang Pasu','Padang Terap','Pokok Sena','Pendang','Yan','Kuala Muda','Sik','Baling','Kulim','Bandar Baharu','Langkawi'];
+
+function toast(msg, ms = 2600) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), ms);
+}
+
+/* ---------- penilaian jawapan (warna) ---------- */
+const GOOD = ['ya','ada','lengkap','baik','tahu','tepat','data tepat','berfungsi','telah laksana','dilaksanakan','capai sasaran'];
+const MID  = ['tidak lengkap','dirancang belum laksana','perlu penambahbaikan','kurang memuaskan','visiting'];
+const BAD  = ['tidak','tiada','tiada rekod','tidak tahu','tidak tepat','data tidak tepat','rosak','tidak dibuat','tidak dilaksanakan','tidak capai','teruk','tidak memuaskan','tidak digunakan','tiada tindakan','tamat tarikh lupus'];
+function grade(v) {
+  const s = String(v || '').trim().toLowerCase();
+  if (!s) return '';
+  if (GOOD.includes(s)) return 'g';
+  if (MID.includes(s)) return 'm';
+  if (BAD.includes(s)) return 'b';
+  return 'n';
+}
+
+/* ============ API ============ */
+async function api(action, payload = {}) {
+  if (DEMO) return mock(action, payload);
+  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, ...payload }) });
+  if (!r.ok) throw new Error('Rangkaian: ' + r.status);
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Ralat pelayan');
+  return j;
+}
+
+/* ---------- backend olok-olok untuk mod demo ---------- */
+let DEMO_TPL = null;
+async function demoTpl() {
+  if (!DEMO_TPL) DEMO_TPL = await (await fetch('demo-schema.json')).json();
+  return DEMO_TPL;
+}
+async function mock(action, p) {
+  await new Promise(r => setTimeout(r, 250));
+  const db = LS.get('demo_db', {});
+  const put = () => LS.set('demo_db', db);
+  const tpl = await demoTpl();
+  const need = v => { const x = db[p.id]; if (!x) throw new Error('Lawatan tidak dijumpai.'); return x; };
+  switch (action) {
+    case 'checkKey': return { ok: true };
+    case 'template': return { ok: true, tabs: tpl.map(t => ({ name: t.name, kind: t.kind, letter: t.letter, title: t.title, nItems: t.items.length })) };
+    case 'create': {
+      const id = Math.random().toString(36).slice(2, 12);
+      const tabs = tpl.filter(t => (p.tabs.find(x => x.name === t.name) || {}).sites?.length)
+        .map(t => ({ ...t, sites: p.tabs.find(x => x.name === t.name).sites.map(s => s.toUpperCase()) }));
+      const data = {};
+      tabs.forEach(t => data[t.name] = { staff: '', sites: t.sites, vals: Array.from({ length: t.lastRow - 8 }, () => Array(t.sites.length + 1).fill('')) });
+      const nama = (p.jenis === 'DALAMAN' ? 'PENILAIAN DALAMAN NCD PKD ' : 'DAPATAN LAWATAN PENYELIAAN PKD ') + p.daerah.toUpperCase() + ' ' + p.tarikh;
+      db[id] = { visit: { id, jenis: p.jenis, daerah: p.daerah.toUpperCase(), tarikh: p.tarikh, masa: p.masa, tajuk: p.tajuk, status: 'aktif', nama }, schema: { tabs }, data, photos: [] };
+      put(); return { ok: true, id };
+    }
+    case 'get': { const x = need(); return { ok: true, ...x, schema: p.lite ? undefined : x.schema, links: { sheet: '#', xlsx: '#', pdf: '#', folder: '#' } }; }
+    case 'save': {
+      const x = need();
+      p.edits.forEach(e => {
+        const d = x.data[e.t]; if (!d) return;
+        if (e.k === 'staff') d.staff = e.v;
+        else d.vals[e.r - 9][e.k === 'cat' ? d.sites.length : +e.k] = e.v;
+      });
+      put(); return { ok: true, saved: p.edits.length };
+    }
+    case 'photo': {
+      const x = need();
+      x.photos.push({ program: p.t, bil: x.photos.length + 1, item: p.bil, site: p.site, caption: p.caption, thumb: 'data:image/jpeg;base64,' + p.data });
+      put(); return { ok: true };
+    }
+    case 'list': return { ok: true, visits: Object.values(db).map(x => ({ ...x.visit, tabs: x.schema.tabs.map(t => ({ name: t.name, sites: t.sites })), sheet: '#' })).filter(v => p.all || v.status !== 'arkib').sort((a, b) => a.tarikh < b.tarikh ? 1 : -1) };
+    case 'email': return { ok: true };
+    case 'archive': { const x = need(); x.visit.status = p.restore ? 'aktif' : 'arkib'; put(); return { ok: true }; }
+  }
+  throw new Error('Tindakan tidak dikenali');
+}
+
+/* ============ PENGHALA ============ */
+function linkFor(id, mode = 'v') {
+  return location.origin + location.pathname + (DEMO && API_URL ? '?demo=1' : '') + `#/${mode}/${id}`;
+}
+function route() {
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  stopPolling();
+  document.body.classList.remove('present');
+  if (h[0] === 'v' && h[1]) return showVisit(h[1]);
+  if (h[0] === 'p' && h[1]) return showPresent(h[1]);
+  showHome();
+}
+window.addEventListener('hashchange', route);
+
+function shell(inner) {
+  $('#app').innerHTML = `
+    ${DEMO ? '<div class="demo-flag">MOD DEMO: data disimpan dalam pelayar ini sahaja. Isi API_URL dalam index.html untuk guna sebenar.</div>' : ''}
+    <header class="top"><div class="wrap">
+      <img src="${LOGO}" alt="" onerror="this.remove()">
+      <div><div class="org">Jabatan Kesihatan Negeri Kedah · Unit NCD</div>
+      <h1>Sistem Lawatan Teknikal NCD</h1></div>
+    </div></header>
+    <div class="wrap">${inner}</div>`;
+}
+
+/* ============ LAMAN UTAMA ============ */
+async function showHome() {
+  const key = LS.get('ncd_key', '');
+  const recent = LS.get('recent_visits', []);
+  shell(`
+    <div class="card">
+      <h2>Buka lawatan</h2>
+      <div class="btns"><input class="t" id="openId" placeholder="Tampal pautan atau ID lawatan" style="flex:1;min-width:200px">
+      <button class="btn" id="openBtn">Buka</button></div>
+      ${recent.length ? `<div class="small muted" style="margin-top:10px">Dibuka baru-baru ini:</div>
+        ${recent.slice(0, 5).map(r => `<div class="list-item"><div><b>${esc(r.nama || r.id)}</b><div class="small muted">${esc(fmtD(r.tarikh))}</div></div><a class="btn ghost sm" href="#/v/${esc(r.id)}">Buka</a></div>`).join('')}` : ''}
+    </div>
+    <div class="card" id="adminCard">
+      <h2>Cipta lawatan baharu</h2>
+      ${key ? '<div id="createForm" class="muted">Memuatkan templat…</div>' : `
+        <p class="small muted">Untuk Unit NCD JKN dan Pegawai Epid NCD daerah. Masukkan kod pencipta.</p>
+        <div class="btns"><input class="t" id="keyIn" type="password" placeholder="Kod pencipta" style="flex:1;min-width:180px">
+        <button class="btn" id="keyBtn">Teruskan</button></div>`}
+    </div>
+    ${key ? '<div class="card"><h2>Senarai lawatan</h2><div id="vlist" class="muted small">Memuatkan…</div></div>' : ''}`);
+
+  $('#openBtn').onclick = () => {
+    const s = $('#openId').value.trim(); if (!s) return;
+    const m = /#\/[vp]\/([\w-]+)/.exec(s); location.hash = '#/v/' + (m ? m[1] : s);
+  };
+  if (!key) {
+    $('#keyBtn').onclick = async () => {
+      const k = $('#keyIn').value.trim(); if (!k) return;
+      try { await api('checkKey', { key: k }); LS.set('ncd_key', k); showHome(); }
+      catch (e) { toast(e.message); }
+    };
+    return;
+  }
+  renderCreate(key);
+  loadList(key);
+}
+
+async function renderCreate(key) {
+  let tabs;
+  try { tabs = (await api('template')).tabs; }
+  catch (e) { $('#createForm').textContent = 'Gagal memuatkan templat: ' + e.message; return; }
+  const kk = tabs.filter(t => t.kind === 'KK');
+  $('#createForm').outerHTML = `<div>
+    <div class="row2">
+      <div><label class="f">Jenis penilaian</label>
+        <select class="t" id="cJenis"><option value="JKN">Lawatan Teknikal Unit NCD JKN</option><option value="DALAMAN">Penilaian Dalaman (Epid NCD Daerah)</option></select></div>
+      <div><label class="f">Daerah</label><input class="t" id="cDaerah" list="dlDaerah" placeholder="cth. Baling">
+        <datalist id="dlDaerah">${DAERAH.map(d => `<option value="${d}">`).join('')}</datalist></div>
+      <div><label class="f">Tarikh lawatan</label><input class="t" id="cTarikh" type="date" value="${new Date().toISOString().slice(0, 10)}"></div>
+      <div><label class="f">Masa</label><input class="t" id="cMasa" value="9.00 PAGI - 5.00 PETANG"></div>
+    </div>
+    <label class="f">Klinik Kesihatan dilawati <span class="muted small">(tekan Enter selepas setiap nama)</span></label>
+    <div class="chips-in" data-chips="KK"><input placeholder="cth. KK Malau"></div>
+    <label class="f">Program dinilai di KK</label>
+    <div class="prog-grid">${kk.map(t => `<label><input type="checkbox" class="cTab" value="${esc(t.name)}" checked><span><b>${esc(t.letter)}.</b> ${esc(t.title)}</span></label>`).join('')}</div>
+    ${tabs.some(t => t.kind === 'ALKOHOL') ? `<label class="f">KK Sentinel Alkohol <span class="muted small">(kosongkan jika tiada)</span></label>
+    <div class="chips-in" data-chips="ALKOHOL"><input placeholder="cth. KK Kg Lalang"></div>` : ''}
+    ${tabs.some(t => t.kind === 'KOSPEN') ? `<label class="f">Lokaliti KOSPEN <span class="muted small">(kosongkan jika tiada)</span></label>
+    <div class="chips-in" data-chips="KOSPEN"><input placeholder="cth. KRT Kg Sera"></div>` : ''}
+    <div style="margin-top:14px" class="btns"><button class="btn" id="cBtn">Cipta lawatan &amp; Google Sheet</button></div>
+    <p class="small muted">Lajur "Hasil Pemantauan" akan disusun sebelah-menyebelah mengikut tempat. Proses ini mengambil masa 20–60 saat.</p>
+  </div>`;
+  document.querySelectorAll('[data-chips]').forEach(initChips);
+  $('#cBtn').onclick = async () => {
+    const chips = k => { const el = $(`[data-chips="${k}"]`); if (!el) return []; flushChip(el); return [...el.querySelectorAll('span')].map(s => s.dataset.v); };
+    const sel = new Set([...document.querySelectorAll('.cTab:checked')].map(x => x.value));
+    const site = { KK: chips('KK'), ALKOHOL: chips('ALKOHOL'), KOSPEN: chips('KOSPEN') };
+    const payload = {
+      key, jenis: $('#cJenis').value, daerah: $('#cDaerah').value.trim(), tarikh: $('#cTarikh').value, masa: $('#cMasa').value.trim(),
+      tabs: tabs.map(t => ({ name: t.name, sites: t.kind === 'KK' ? (sel.has(t.name) ? site.KK : []) : site[t.kind] }))
+    };
+    if (!payload.daerah) return toast('Sila isi daerah.');
+    if (!payload.tabs.some(t => t.sites.length)) return toast('Sila masukkan sekurang-kurangnya satu KK atau lokaliti.');
+    const b = $('#cBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Sedang mencipta…';
+    try { const r = await api('create', payload); toast('Lawatan dicipta.'); location.hash = '#/v/' + r.id; }
+    catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Cipta lawatan & Google Sheet'; }
+  };
+}
+
+function initChips(box) {
+  const inp = $('input', box);
+  const add = v => {
+    v = v.trim(); if (!v) return;
+    const s = document.createElement('span'); s.dataset.v = v.toUpperCase();
+    s.innerHTML = `${esc(v.toUpperCase())}<b title="Buang">×</b>`;
+    $('b', s).onclick = () => s.remove();
+    box.insertBefore(s, inp);
+  };
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(inp.value); inp.value = ''; }
+    if (e.key === 'Backspace' && !inp.value) { const all = box.querySelectorAll('span'); all.length && all[all.length - 1].remove(); }
+  });
+  box._add = add;
+}
+function flushChip(box) { const i = $('input', box); if (i.value.trim()) { box._add(i.value); i.value = ''; } }
+
+async function loadList(key) {
+  const el = $('#vlist');
+  try {
+    const { visits } = await api('list', { key });
+    if (!visits.length) { el.textContent = 'Belum ada lawatan.'; return; }
+    el.classList.remove('muted');
+    el.innerHTML = visits.map(v => `<div class="list-item">
+      <div><span class="tag">${v.jenis === 'DALAMAN' ? 'DALAMAN' : 'JKN'}</span> <b>PKD ${esc(v.daerah)}</b> · ${esc(fmtD(v.tarikh))}
+        <div class="small muted">${esc(v.tabs.map(t => t.sites.join(', ')).filter((x, i, a) => a.indexOf(x) === i).join(' · '))}</div></div>
+      <div class="btns"><a class="btn ghost sm" href="#/p/${esc(v.id)}">Bentang</a><a class="btn sm" href="#/v/${esc(v.id)}">Buka</a>
+      <button class="btn ghost sm" data-arch="${esc(v.id)}" title="Arkibkan">⋯</button></div></div>`).join('') +
+      `<div class="small" style="margin-top:8px"><a href="#" id="logout">Log keluar kod pencipta</a></div>`;
+    el.querySelectorAll('[data-arch]').forEach(b => b.onclick = async () => {
+      if (!confirm('Arkibkan lawatan ini? Ia tidak lagi boleh dikemas kini melalui sistem (Google Sheet kekal).')) return;
+      try { await api('archive', { key, id: b.dataset.arch }); loadList(key); } catch (e) { toast(e.message); }
+    });
+    $('#logout').onclick = e => { e.preventDefault(); LS.del('ncd_key'); showHome(); };
+  } catch (e) { el.textContent = e.message; }
+}
+
+/* ============ LAWATAN (ISI BORANG) ============ */
+const V = { id: null, schema: null, data: null, visit: null, photos: [], links: {}, tab: null, queue: {}, timer: null, poll: null, busy: false };
+const qKey = (t, r, k) => `${t}|${r}|${k}`;
+
+function stopPolling() { clearInterval(V.poll); V.poll = null; }
+
+async function showVisit(id) {
+  shell('<div class="center muted"><div class="spin" style="border-color:#0002;border-top-color:var(--brand)"></div><p>Memuatkan lawatan…</p></div>');
+  try {
+    const r = await api('get', { id });
+    Object.assign(V, { id, schema: r.schema, data: r.data, visit: r.visit, photos: r.photos || [], links: r.links || {} });
+    V.queue = LS.get('q_' + id, {});
+    applyQueueLocal();
+  } catch (e) { shell(`<div class="card"><h2>Tidak dapat membuka lawatan</h2><p>${esc(e.message)}</p><a class="btn" href="#/">Laman utama</a></div>`); return; }
+  const rec = LS.get('recent_visits', []).filter(x => x.id !== id);
+  rec.unshift({ id, nama: V.visit.nama, tarikh: V.visit.tarikh }); LS.set('recent_visits', rec.slice(0, 10));
+  V.tab = LS.get('tab_' + id, V.schema.tabs[0].name);
+  if (!V.schema.tabs.some(t => t.name === V.tab)) V.tab = V.schema.tabs[0].name;
+  renderVisit();
+  if (Object.keys(V.queue).length) flush();
+  V.poll = setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+}
+
+function applyQueueLocal() {
+  Object.entries(V.queue).forEach(([k, v]) => setLocal(...splitKey(k), v));
+}
+function splitKey(k) { const [t, r, kk] = k.split('|'); return [t, r, kk]; }
+function setLocal(t, r, k, v) {
+  const d = V.data[t]; if (!d || d.missing) return;
+  if (k === 'staff') { d.staff = v; return; }
+  const n = d.sites.length; const row = d.vals[r - 9]; if (!row) return;
+  row[k === 'cat' ? n : +k] = v;
+}
+function getLocal(t, r, k) {
+  const d = V.data[t]; if (!d || d.missing) return '';
+  if (k === 'staff') return d.staff || '';
+  const row = d.vals[r - 9] || []; return row[k === 'cat' ? d.sites.length : +k] || '';
+}
+
+function tabProgress(t) {
+  const d = V.data[t.name]; if (!d || d.missing) return [0, 0];
+  let tot = 0, done = 0;
+  t.items.forEach(it => it.rows.forEach(r => t.sites.forEach((_, k) => { tot++; if (String(getLocal(t.name, r.r, k)).trim()) done++; })));
+  return [done, tot];
+}
+
+function renderVisit() {
+  const v = V.visit;
+  shell(`
+    <div class="vhead">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+        <div><div class="vtitle">PKD ${esc(v.daerah)} · ${esc(fmtD(v.tarikh))}</div>
+          <div class="small muted">${v.jenis === 'DALAMAN' ? 'Penilaian Dalaman NCD' : 'Lawatan Teknikal Unit NCD JKN Kedah'}${v.masa ? ' · ' + esc(v.masa) : ''}${v.status === 'arkib' ? ' · <b>DIARKIBKAN</b>' : ''}</div></div>
+        <span class="sync" id="sync">Tersimpan</span>
+      </div>
+      <div class="btns" style="margin-top:8px">
+        <button class="btn sm" id="bShare">Kongsi pautan</button>
+        <a class="btn ghost sm" href="#/p/${esc(V.id)}">Mod pembentangan</a>
+        <a class="btn ghost sm" href="${esc(V.links.sheet)}" target="_blank" rel="noopener">Google Sheet</a>
+        <a class="btn ghost sm" href="${esc(V.links.xlsx)}" target="_blank" rel="noopener">Muat turun Excel</a>
+        <button class="btn ghost sm" id="bMore">Lagi…</button>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div id="form"></div>`);
+  renderTabs(); renderForm(); updateSync();
+  $('#bShare').onclick = shareDialog;
+  $('#bMore').onclick = moreDialog;
+}
+
+function renderTabs() {
+  $('#tabs').innerHTML = V.schema.tabs.map(t => {
+    const [d, n] = tabProgress(t);
+    return `<button data-tab="${esc(t.name)}" class="${t.name === V.tab ? 'on' : ''}">${esc(t.letter)}. ${esc(shortTitle(t))}<i>${n ? Math.round(d / n * 100) : 0}%</i></button>`;
+  }).join('');
+  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => {
+    V.tab = b.dataset.tab; LS.set('tab_' + V.id, V.tab); renderTabs(); renderForm(); window.scrollTo(0, 0);
+  });
+  const on = $('#tabs .on'); on && on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function shortTitle(t) {
+  const m = { KK_ORGANISASI: 'Organisasi', KK_CRM: 'CRM', KK_MENTAL: 'Kesihatan Mental', KK_KANSER: 'Kanser Kolorektal', KK_LHI: 'LHI', KK_VA: 'Verbal Autopsi', KOSPEN: 'KOSPEN', 'KK SENTINEL_ALKOHOL': 'Alkohol' };
+  return m[t.name] || t.title.replace(/^PROGRAM\s+/i, '').slice(0, 28);
+}
+
+function renderForm() {
+  const t = V.schema.tabs.find(x => x.name === V.tab);
+  const d = V.data[t.name];
+  if (!d || d.missing) { $('#form').innerHTML = '<div class="card">Tab ini tidak dijumpai dalam Google Sheet (mungkin telah dinamakan semula).</div>'; return; }
+  const sites = d.sites && d.sites.length === t.sites.length ? d.sites : t.sites;
+  const multi = sites.length > 1;
+  const blockEnd = {}; t.catatan.forEach(b => blockEnd[b.r2] = b);
+  let html = `<div class="card" style="margin-top:12px"><b>${esc(t.letter)}. ${esc(t.title)}</b>
+    <div class="small muted">${esc(t.siteLabel)}: ${esc(sites.join(', '))}</div>
+    <label class="f">Nama staf yang ditemu ramah</label>
+    <input class="t" data-k="${esc(qKey(t.name, 0, 'staff'))}" placeholder="${multi ? 'cth. KK Malau: PPP Ali; KK Kuala Ketil: SN Siti' : 'Nama & jawatan'}"></div>`;
+  t.items.forEach(it => {
+    html += `<div class="item"><h3><span class="bil">${esc(it.bil)}.</span> ${esc(it.perkara)}</h3>`;
+    it.rows.forEach(r => {
+      const lbl = r.perincian || (it.rows.length === 1 ? '' : it.perkara);
+      html += `<div class="q">${lbl ? `<div class="lbl">${esc(lbl)}</div>` : ''}`;
+      sites.forEach((s, k) => {
+        html += `<div class="site">${multi ? `<div class="sn">${esc(s)}</div>` : ''}${fieldHTML(t, r, k)}</div>`;
+      });
+      html += `</div>`;
+    });
+    html += `</div>`;
+    const lastR = it.rows[it.rows.length - 1].r;
+    if (blockEnd[lastR]) html += catHTML(t, blockEnd[lastR], sites);
+  });
+  // blok catatan yang tidak berakhir di hujung item (jarang)
+  $('#form').innerHTML = html;
+  bindForm();
+  fillForm(true);
+}
+
+function fieldHTML(t, r, k) {
+  const key = qKey(t.name, r.r, k);
+  if (!r.options.length) return `<div class="opts"><input class="other solo" data-k="${esc(key)}" placeholder="${esc(r.hint || 'Isi jawapan / bilangan')}"></div>`;
+  return `<div class="opts" data-opts="${esc(key)}">${r.options.map(o => `<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}
+    <button type="button" data-other title="Jawapan lain">✎</button>
+    <input class="other" data-k="${esc(key)}" placeholder="Jawapan lain / nilai" hidden></div>`;
+}
+
+function catHTML(t, b, sites) {
+  const key = qKey(t.name, b.r1, 'cat');
+  const label = b.bils.length > 1 ? `Item ${b.bils[0]}–${b.bils[b.bils.length - 1]}` : `Item ${b.bils[0]}`;
+  return `<div class="catatan"><div class="lbl"><span>CATATAN · ${esc(label)}</span>
+    <button class="btn ghost sm" data-photo="${esc(t.name)}|${esc(b.bils[0])}">📷 Gambar</button></div>
+    <textarea class="t" data-k="${esc(key)}" placeholder="Dapatan, isu & cadangan penambahbaikan…"></textarea>
+    <div class="thumbs" data-thumbs="${esc(t.name)}|${esc(b.bils.join(','))}"></div></div>`;
+}
+
+function bindForm() {
+  const form = $('#form');
+  form.querySelectorAll('[data-opts]').forEach(box => {
+    const key = box.dataset.opts;
+    box.querySelectorAll('button[data-v]').forEach(btn => btn.onclick = () => {
+      const cur = getLocal(...splitKey(key));
+      queue(key, cur === btn.dataset.v ? '' : btn.dataset.v);
+      fillOne(box, key);
+    });
+    $('[data-other]', box).onclick = () => { const i = $('input.other', box); i.hidden = !i.hidden; if (!i.hidden) i.focus(); };
+  });
+  form.querySelectorAll('input[data-k],textarea[data-k]').forEach(el => {
+    el.addEventListener('input', () => {
+      queue(el.dataset.k, el.value, 1200);
+      const box = el.closest('[data-opts]'); if (box) fillOne(box, el.dataset.k, true);
+    });
+  });
+  form.querySelectorAll('[data-photo]').forEach(b => b.onclick = () => photoDialog(...b.dataset.photo.split('|')));
+}
+
+function fillOne(box, key, skipInput) {
+  const v = String(getLocal(...splitKey(key)));
+  const btns = box.querySelectorAll('button[data-v]');
+  let matched = false;
+  btns.forEach(b => {
+    const on = b.dataset.v === v; matched = matched || on;
+    b.className = on ? 'sel ' + (grade(v) || 'n') : '';
+    if (on && V.queue[key] !== undefined) b.classList.add('pen');
+  });
+  const inp = $('input.other', box);
+  if (!skipInput && document.activeElement !== inp) {
+    inp.value = matched ? '' : v;
+    inp.hidden = matched || !v;
+  }
+}
+
+function fillForm(force) {
+  const form = $('#form'); if (!form) return;
+  form.querySelectorAll('[data-opts]').forEach(box => fillOne(box, box.dataset.opts));
+  form.querySelectorAll('input[data-k]:not(.other),textarea[data-k],input.solo[data-k]').forEach(el => {
+    if (document.activeElement === el && !force) return;
+    if (V.queue[el.dataset.k] !== undefined && !force) return;
+    el.value = getLocal(...splitKey(el.dataset.k));
+  });
+  form.querySelectorAll('[data-thumbs]').forEach(el => {
+    const [t, bils] = el.dataset.thumbs.split('|'); const set = bils.split(',');
+    const tab = V.schema.tabs.find(x => x.name === t);
+    const ph = V.photos.filter(p => (p.program === t || p.program.startsWith(tab.letter + '.')) && set.includes(String(p.item).split('.')[0]));
+    el.innerHTML = ph.map(photoThumb).join('');
+  });
+}
+function photoThumb(p) {
+  const src = p.thumb || `https://drive.google.com/thumbnail?id=${encodeURIComponent(p.fileId)}&sz=w400`;
+  const href = p.fileId ? `https://drive.google.com/file/d/${encodeURIComponent(p.fileId)}/view` : src;
+  return `<a href="${esc(href)}" target="_blank" rel="noopener" title="${esc(p.caption || '')}"><img src="${esc(src)}" alt="" loading="lazy"><span>${esc(p.site || p.caption || '')}</span></a>`;
+}
+
+/* ---------- baris gilir simpan ---------- */
+function queue(key, value, delay = 0) {
+  setLocal(...splitKey(key), value);
+  V.queue[key] = value; LS.set('q_' + V.id, V.queue);
+  updateSync();
+  clearTimeout(V.timer); V.timer = setTimeout(flush, delay);
+}
+async function flush() {
+  if (V.busy) { clearTimeout(V.timer); V.timer = setTimeout(flush, 800); return; }
+  const snap = { ...V.queue }; const keys = Object.keys(snap);
+  if (!keys.length) return;
+  V.busy = true; updateSync();
+  try {
+    await api('save', { id: V.id, edits: keys.map(k => { const [t, r, kk] = splitKey(k); return { t, r: +r, k: kk === 'cat' || kk === 'staff' ? kk : +kk, v: snap[k] }; }) });
+    keys.forEach(k => { if (V.queue[k] === snap[k]) delete V.queue[k]; });
+    LS.set('q_' + V.id, V.queue); V.err = null;
+  } catch (e) {
+    V.err = e.message; clearTimeout(V.timer); V.timer = setTimeout(flush, 6000);
+  }
+  V.busy = false; updateSync();
+  if (Object.keys(V.queue).length && !V.err) { clearTimeout(V.timer); V.timer = setTimeout(flush, 300); }
+  const box = $('#form'); if (box) box.querySelectorAll('[data-opts]').forEach(b => fillOne(b, b.dataset.opts, true));
+  if ($('#tabs')) renderTabs();
+}
+function updateSync() {
+  const el = $('#sync'); if (!el) return;
+  const n = Object.keys(V.queue).length;
+  if (V.err && n) { el.className = 'sync err'; el.textContent = `Belum disimpan (${n}) · cuba semula…`; el.title = V.err; }
+  else if (n || V.busy) { el.className = 'sync pending'; el.textContent = 'Menyimpan…'; }
+  else { el.className = 'sync'; el.textContent = 'Tersimpan ✓'; }
+}
+window.addEventListener('beforeunload', e => { if (Object.keys(V.queue || {}).length && location.hash.startsWith('#/v/')) { flush(); e.preventDefault(); e.returnValue = ''; } });
+
+async function refresh() {
+  if (!V.id || V.busy) return;
+  try {
+    const r = await api('get', { id: V.id, lite: 1 });
+    V.data = r.data; V.photos = r.photos || []; V.links = r.links || V.links;
+    applyQueueLocal();
+    if (location.hash.startsWith('#/v/')) { fillForm(false); renderTabs(); }
+    if (location.hash.startsWith('#/p/')) renderSlides();
+  } catch (e) { /* senyap; cuba lagi kemudian */ }
+}
+
+/* ---------- dialog ---------- */
+function dialog(html) {
+  const d = document.createElement('div'); d.className = 'dlg';
+  d.innerHTML = `<div>${html}</div>`;
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.remove(); });
+  document.body.appendChild(d); return d;
+}
+function shareDialog() {
+  const url = linkFor(V.id);
+  const v = V.visit;
+  const msg = `*Lawatan Teknikal NCD – PKD ${v.daerah}*\n${fmtD(v.tarikh)}${v.masa ? ' (' + v.masa + ')' : ''}\n\nPenyelaras program, sila isi bahagian masing-masing di pautan ini:\n${url}`;
+  const d = dialog(`<h2 style="margin-top:0">Kongsi pautan lawatan</h2>
+    <p class="small muted">Sesiapa yang ada pautan ini boleh mengisi borang.</p>
+    <textarea class="t" readonly style="min-height:120px">${esc(msg)}</textarea>
+    <div class="btns" style="margin-top:10px">
+      <a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Hantar ke WhatsApp</a>
+      <button class="btn ghost" id="cp">Salin</button><button class="btn ghost" data-close>Tutup</button></div>`);
+  $('#cp', d).onclick = () => { navigator.clipboard.writeText(msg).then(() => toast('Disalin.')); };
+}
+function moreDialog() {
+  const key = LS.get('ncd_key', '');
+  const d = dialog(`<h2 style="margin-top:0">Tindakan lain</h2>
+    <div class="btns" style="flex-direction:column;align-items:stretch">
+      <a class="btn ghost" href="${esc(V.links.pdf)}" target="_blank" rel="noopener">Muat turun PDF</a>
+      <a class="btn ghost" href="${esc(V.links.folder)}" target="_blank" rel="noopener">Folder Drive (gambar)</a>
+      <button class="btn ghost" id="mRefresh">Muat semula data dari Google Sheet</button>
+      ${key ? '<button class="btn ghost" id="mEmail">Emel dapatan kepada PKD / Epid NCD</button>' : ''}
+      <a class="btn ghost" href="#/">Laman utama</a>
+      <button class="btn ghost" data-close>Tutup</button></div>`);
+  $('#mRefresh', d).onclick = async () => { d.remove(); await refresh(); fillForm(true); toast('Data dikemas kini.'); };
+  if (key) $('#mEmail', d).onclick = () => { d.remove(); emailDialog(key); };
+}
+function emailDialog(key) {
+  const v = V.visit;
+  const d = dialog(`<h2 style="margin-top:0">Emel dapatan</h2>
+    <label class="f">Kepada (asingkan dengan koma)</label><input class="t" id="eTo" value="${esc(LS.get('email_to_' + v.daerah, ''))}" placeholder="pkd@…, epid@…">
+    <label class="f">SK</label><input class="t" id="eCc" value="${esc(LS.get('email_cc', ''))}">
+    <label class="f">Subjek</label><input class="t" id="eSub" value="${esc(v.nama)}">
+    <label class="f">Mesej</label><textarea class="t" id="eMsg">Tuan/Puan,\n\nBersama-sama ini dilampirkan dapatan lawatan teknikal Program NCD ke PKD ${esc(v.daerah)} pada ${esc(fmtD(v.tarikh))} untuk perhatian dan perkongsian bersama klinik kesihatan lain sebagai pembelajaran bersama.\n\nSekian, terima kasih.\n\nUnit NCD, JKN Kedah</textarea>
+    <div class="btns" style="margin-top:10px"><button class="btn" id="eGo">Hantar dengan lampiran Excel</button><button class="btn ghost" data-close>Batal</button></div>`);
+  $('#eGo', d).onclick = async () => {
+    const b = $('#eGo', d); b.disabled = true; b.innerHTML = '<span class="spin"></span> Menghantar…';
+    const p = { key, id: V.id, to: $('#eTo', d).value.trim(), cc: $('#eCc', d).value.trim(), subject: $('#eSub', d).value, message: $('#eMsg', d).value };
+    try { await api('email', p); LS.set('email_to_' + v.daerah, p.to); LS.set('email_cc', p.cc); d.remove(); toast('Emel dihantar.'); }
+    catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Hantar dengan lampiran Excel'; }
+  };
+}
+function photoDialog(tabName, bil) {
+  const t = V.schema.tabs.find(x => x.name === tabName);
+  const sites = V.data[tabName].sites || t.sites;
+  const block = t.catatan.find(b => b.bils.includes(bil));
+  const d = dialog(`<h2 style="margin-top:0">Tambah gambar</h2>
+    <div class="small muted">${esc(t.letter)}. ${esc(t.title)}</div>
+    <label class="f">Item</label><select class="t" id="pItem">${t.items.filter(i => block.bils.includes(i.bil)).map(i => `<option value="${esc(i.bil)}">${esc(i.bil)}. ${esc(i.perkara)}</option>`).join('')}</select>
+    ${sites.length > 1 ? `<label class="f">Tempat</label><select class="t" id="pSite">${sites.map(s => `<option>${esc(s)}</option>`).join('')}</select>` : ''}
+    <label class="f">Keterangan</label><input class="t" id="pCap" placeholder="cth. Buku daftar kes baru tidak lengkap">
+    <label class="f">Gambar (boleh pilih beberapa)</label><input class="t" id="pFile" type="file" accept="image/*" multiple>
+    <div class="btns" style="margin-top:12px"><button class="btn" id="pGo">Muat naik</button><button class="btn ghost" data-close>Batal</button></div>`);
+  $('#pGo', d).onclick = async () => {
+    const files = [...$('#pFile', d).files]; if (!files.length) return toast('Pilih gambar dahulu.');
+    const b = $('#pGo', d); b.disabled = true;
+    try {
+      for (let i = 0; i < files.length; i++) {
+        b.innerHTML = `<span class="spin"></span> ${i + 1}/${files.length}`;
+        const data = await shrink(files[i]);
+        await api('photo', { id: V.id, t: tabName, bil: $('#pItem', d).value, site: sites.length > 1 ? $('#pSite', d).value : sites[0], caption: $('#pCap', d).value.trim(), mime: 'image/jpeg', data });
+      }
+      d.remove(); toast('Gambar dimuat naik.'); await refresh();
+    } catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Muat naik'; }
+  };
+}
+function shrink(file, max = 1600, q = 0.8) {
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', q).split(',')[1]);
+    };
+    img.onerror = () => rej(new Error('Fail bukan gambar yang sah.'));
+    img.src = url;
+  });
+}
+
+/* ============ MOD PEMBENTANGAN ============ */
+let SLIDE = 0;
+async function showPresent(id) {
+  shell('<div class="center muted">Memuatkan…</div>');
+  try {
+    const r = await api('get', { id });
+    Object.assign(V, { id, schema: r.schema, data: r.data, visit: r.visit, photos: r.photos || [], links: r.links || {}, queue: {} });
+  } catch (e) { shell(`<div class="card">${esc(e.message)}</div>`); return; }
+  document.body.classList.add('present');
+  SLIDE = 0; renderSlides();
+  V.poll = setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+}
+function counts(t, k) {
+  const c = { g: 0, m: 0, b: 0, n: 0, e: 0 };
+  t.items.forEach(it => it.rows.forEach(r => { if (!r.options.length) return; const g = grade(getLocal(t.name, r.r, k)); c[g || 'e']++; }));
+  return c;
+}
+function bar(c) {
+  const tot = c.g + c.m + c.b || 1;
+  return `<div class="bar"><i style="width:${c.g / tot * 100}%;background:var(--good)"></i><i style="width:${c.m / tot * 100}%;background:#e3a33b"></i><i style="width:${c.b / tot * 100}%;background:var(--bad)"></i></div>`;
+}
+function renderSlides() {
+  const v = V.visit, tabs = V.schema.tabs;
+  const total = tabs.length + 1;
+  SLIDE = Math.max(0, Math.min(SLIDE, total - 1));
+  const slides = [];
+  // ringkasan
+  slides.push(`<h2>Ringkasan Dapatan</h2>
+    <div class="legend"><span><b style="background:var(--good)"></b>Memuaskan</span><span><b style="background:#e3a33b"></b>Perlu penambahbaikan</span><span><b style="background:var(--bad)"></b>Tidak memuaskan / tiada</span></div>
+    <table class="pt sumgrid"><tr><th>Program</th><th>Tempat</th><th>✔</th><th>▲</th><th>✖</th><th>Belum diisi</th><th style="width:28%">Taburan</th></tr>
+    ${tabs.map(t => { const sites = V.data[t.name]?.sites || t.sites; return sites.map((s, k) => { const c = counts(t, k);
+      return `<tr>${k === 0 ? `<td rowspan="${sites.length}"><b>${esc(t.letter)}.</b> ${esc(t.title)}</td>` : ''}<td>${esc(s)}</td>
+        <td class="num" style="color:var(--good)">${c.g}</td><td class="num" style="color:var(--mid)">${c.m}</td><td class="num" style="color:var(--bad)">${c.b}</td><td class="num muted">${c.e}</td><td>${bar(c)}</td></tr>`; }).join(''); }).join('')}
+    </table>`);
+  tabs.forEach(t => {
+    const d = V.data[t.name]; if (!d || d.missing) { slides.push(`<h2>${esc(t.title)}</h2><p>Tab tiada.</p>`); return; }
+    const sites = d.sites.length === t.sites.length ? d.sites : t.sites;
+    const blockAt = {}; t.catatan.forEach(b => blockAt[b.r1] = b);
+    const rowsIn = (b) => t.items.flatMap(i => i.rows).filter(r => r.r >= b.r1 && r.r <= b.r2).length;
+    let h = `<h2>${esc(t.letter)}. ${esc(t.title)}</h2>
+      ${d.staff ? `<div class="sub" style="margin-bottom:8px">Staf ditemu ramah: ${esc(d.staff)}</div>` : ''}
+      <table class="pt"><tr><th style="width:46px">Bil</th><th>Perkara</th><th>Perincian</th>${sites.map(s => `<th>${esc(s)}</th>`).join('')}<th>Catatan</th></tr>`;
+    t.items.forEach(it => it.rows.forEach((r, i) => {
+      h += '<tr>';
+      if (i === 0) h += `<td rowspan="${it.rows.length}">${esc(it.bil)}</td><td rowspan="${it.rows.length}"><b>${esc(it.perkara)}</b></td>`;
+      h += `<td>${esc(r.perincian)}</td>`;
+      sites.forEach((_, k) => { const val = getLocal(t.name, r.r, k); h += `<td class="v ${grade(val)}">${esc(val) || '<span class="muted">–</span>'}</td>`; });
+      if (blockAt[r.r]) h += `<td class="cat" rowspan="${rowsIn(blockAt[r.r])}">${esc(getLocal(t.name, blockAt[r.r].r1, 'cat'))}</td>`;
+      h += '</tr>';
+    }));
+    h += '</table>';
+    const ph = V.photos.filter(p => p.program === t.name || String(p.program).startsWith(t.letter + '.'));
+    if (ph.length) h += `<div class="pphotos">${ph.map(p => `<figure style="margin:0"><img src="${esc(p.thumb || `https://drive.google.com/thumbnail?id=${encodeURIComponent(p.fileId)}&sz=w800`)}" alt=""><figcaption class="small">${esc([p.site, p.caption].filter(Boolean).join(' · '))}</figcaption></figure>`).join('')}</div>`;
+    slides.push(h);
+  });
+  $('#app').innerHTML = `<div class="pv">
+    <div class="ptop"><div><h1>${v.jenis === 'DALAMAN' ? 'Penilaian Dalaman' : 'Lawatan Teknikal'} Program NCD · PKD ${esc(v.daerah)}</h1>
+      <div class="sub">${esc(fmtD(v.tarikh))}${v.masa ? ' · ' + esc(v.masa) : ''} · Exit Conference</div></div>
+      <img src="${LOGO}" alt="" style="height:56px" onerror="this.remove()"></div>
+    ${slides.map((s, i) => `<section class="slide" style="display:${i === SLIDE ? 'block' : 'none'}">${s}</section>`).join('')}
+  </div>
+  <div class="pnav noprint">
+    <button class="btn ghost" id="pPrev">◀</button>
+    <select class="t" id="pJump" style="width:auto">${['Ringkasan', ...tabs.map(t => t.letter + '. ' + shortTitle(t))].map((n, i) => `<option value="${i}" ${i === SLIDE ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    <button class="btn ghost" id="pNext">▶</button>
+    <button class="btn ghost" onclick="window.print()">Cetak</button>
+    <a class="btn ghost" href="#/v/${esc(V.id)}">Kembali</a>
+  </div>`;
+  $('#pPrev').onclick = () => { SLIDE--; renderSlides(); };
+  $('#pNext').onclick = () => { SLIDE++; renderSlides(); };
+  $('#pJump').onchange = e => { SLIDE = +e.target.value; renderSlides(); };
+  window.scrollTo(0, 0);
+}
+document.addEventListener('keydown', e => {
+  if (!document.body.classList.contains('present') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { SLIDE++; renderSlides(); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { SLIDE--; renderSlides(); }
+});
+
+route();
+</script>
+</body>
+</html>
+
