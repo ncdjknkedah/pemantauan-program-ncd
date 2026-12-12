@@ -135,7 +135,7 @@ const LS = {
 };
 const BULAN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
 const fmtD = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${+m[3]} ${BULAN[m[2]-1]} ${m[1]}` : (iso || ''); };
-const DAERAH = ['Kota Setar','Kubang Pasu','Padang Terap','Pokok Sena','Pendang','Yan','Kuala Muda','Sik','Baling','Kulim','Bandar Baharu','Langkawi'];
+const DAERAH = ['Bandar Baharu','Baling','Kota Setar','Kuala Muda','Kubang Pasu','Kulim','Langkawi','Padang Terap','Pendang','Pokok Sena','Sik','Yan'];
 
 function toast(msg, ms = 2600) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
