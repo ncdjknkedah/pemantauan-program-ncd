@@ -105,8 +105,11 @@ table.pt td.cat{font-size:16px;white-space:pre-line;background:#fbfdfc;min-width
 .legend{display:flex;gap:16px;font-size:15px;margin:8px 0}
 .legend b{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .pnav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:10px;padding:10px}
-.pphotos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.pphotos img{height:170px;border-radius:8px}
+.pphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:8px}
+.pphotos figure{margin:0;background:#f7fbfa;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pphotos img{width:100%;height:240px;object-fit:cover;display:block;background:#e8efee}
+.pphotos figcaption{font-size:16px;padding:8px 10px}
+@media print{.pphotos{grid-template-columns:repeat(3,1fr)}.pphotos img{height:170px}}
 @media print{
   .pnav,.noprint{display:none!important}
   body.present{font-size:12pt}
@@ -540,8 +543,19 @@ function fillForm(force) {
 function photoThumb(p) {
   const src = p.thumb || `https://drive.google.com/thumbnail?id=${encodeURIComponent(p.fileId)}&sz=w400`;
   const href = p.fileId ? `https://drive.google.com/file/d/${encodeURIComponent(p.fileId)}/view` : src;
-  return `<a href="${esc(href)}" target="_blank" rel="noopener" title="${esc(p.caption || '')}"><img src="${esc(src)}" alt="" loading="lazy"><span>${esc(p.site || p.caption || '')}</span></a>`;
+  return `<a href="${esc(href)}" target="_blank" rel="noopener" title="${esc(p.caption || '')}"><img src="${esc(src)}" alt="" loading="lazy" data-fid="${esc(p.fileId || '')}" onerror="imgFallback(this,'thumb')"><span>${esc(p.site || p.caption || '')}</span></a>`;
 }
+/* Jika thumbnail Drive disekat, minta gambar melalui Apps Script. */
+const IMG_CACHE = {};
+async function imgFallback(el, size) {
+  const fid = el.dataset.fid; if (!fid || el.dataset.tried) return; el.dataset.tried = 1;
+  const k = fid + '|' + size;
+  try {
+    IMG_CACHE[k] = IMG_CACHE[k] || api('img', { id: V.id, fileId: fid, size }).then(r => r.data);
+    el.src = await IMG_CACHE[k];
+  } catch (e) { delete IMG_CACHE[k]; el.alt = 'Gambar'; el.style.background = '#dde'; }
+}
+function photoSrc(p, w) { return p.thumb || `https://drive.google.com/thumbnail?id=${encodeURIComponent(p.fileId)}&sz=w${w}`; }
 
 /* ---------- baris gilir simpan ---------- */
 function queue(key, value, delay = 0) {
@@ -664,7 +678,8 @@ function photoDialog(tabName, bil) {
       for (let i = 0; i < files.length; i++) {
         b.innerHTML = `<span class="spin"></span> ${i + 1}/${files.length}`;
         const data = await shrink(files[i]);
-        await api('photo', { id: V.id, t: tabName, bil: $('#pItem', d).value, site: sites.length > 1 ? $('#pSite', d).value : sites[0], caption: $('#pCap', d).value.trim(), mime: 'image/jpeg', data });
+        const small = await shrink(files[i], 640, 0.7);
+        await api('photo', { id: V.id, t: tabName, bil: $('#pItem', d).value, site: sites.length > 1 ? $('#pSite', d).value : sites[0], caption: $('#pCap', d).value.trim(), mime: 'image/jpeg', data, small });
       }
       d.remove(); toast('Gambar dimuat naik.'); await refresh();
     } catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Muat naik'; }
@@ -696,6 +711,10 @@ async function showPresent(id) {
   SLIDE = 0; renderSlides();
   V.poll = setInterval(() => { if (!document.hidden) refresh(); }, 30000);
 }
+function figs(ph) {
+  return `<div class="pphotos">${ph.map(p => `<figure><a href="${p.fileId ? `https://drive.google.com/file/d/${encodeURIComponent(p.fileId)}/view` : '#'}" target="_blank" rel="noopener"><img src="${esc(photoSrc(p, 1000))}" alt="" loading="lazy" data-fid="${esc(p.fileId || '')}" onerror="imgFallback(this,'full')"></a>
+    <figcaption>${p.item ? `<b>${esc(String(p.item).split(' ').slice(0, 6).join(' '))}</b><br>` : ''}${esc([p.site, p.caption].filter(Boolean).join(' · '))}</figcaption></figure>`).join('')}</div>`;
+}
 function counts(t, k) {
   const c = { g: 0, m: 0, b: 0, n: 0, e: 0 };
   t.items.forEach(it => it.rows.forEach(r => { if (!r.options.length) return; const g = grade(getLocal(t.name, r.r, k)); c[g || 'e']++; }));
@@ -707,7 +726,7 @@ function bar(c) {
 }
 function renderSlides() {
   const v = V.visit, tabs = V.schema.tabs;
-  const total = tabs.length + 1;
+  const total = tabs.length + 1 + (V.photos.length ? 1 : 0);
   SLIDE = Math.max(0, Math.min(SLIDE, total - 1));
   const slides = [];
   // ringkasan
@@ -736,9 +755,15 @@ function renderSlides() {
     }));
     h += '</table>';
     const ph = V.photos.filter(p => p.program === t.name || String(p.program).startsWith(t.letter + '.'));
-    if (ph.length) h += `<div class="pphotos">${ph.map(p => `<figure style="margin:0"><img src="${esc(p.thumb || `https://drive.google.com/thumbnail?id=${encodeURIComponent(p.fileId)}&sz=w800`)}" alt=""><figcaption class="small">${esc([p.site, p.caption].filter(Boolean).join(' · '))}</figcaption></figure>`).join('')}</div>`;
+    if (ph.length) h += `<h3 style="margin:18px 0 6px">Gambar (${ph.length})</h3>` + figs(ph);
     slides.push(h);
   });
+  if (V.photos.length) {
+    slides.push(`<h2>Galeri Gambar Lawatan (${V.photos.length})</h2>` + tabs.map(t => {
+      const ph = V.photos.filter(p => p.program === t.name || String(p.program).startsWith(t.letter + '.'));
+      return ph.length ? `<h3 style="margin:16px 0 6px">${esc(t.letter)}. ${esc(t.title)}</h3>${figs(ph)}` : '';
+    }).join(''));
+  }
   $('#app').innerHTML = `<div class="pv">
     <div class="ptop"><div><h1>${v.jenis === 'DALAMAN' ? 'Penilaian Dalaman' : 'Lawatan Teknikal'} Program NCD · PKD ${esc(v.daerah)}</h1>
       <div class="sub">${esc(fmtD(v.tarikh))}${v.masa ? ' · ' + esc(v.masa) : ''} · Exit Conference</div></div>
@@ -747,7 +772,7 @@ function renderSlides() {
   </div>
   <div class="pnav noprint">
     <button class="btn ghost" id="pPrev">◀</button>
-    <select class="t" id="pJump" style="width:auto">${['Ringkasan', ...tabs.map(t => t.letter + '. ' + shortTitle(t))].map((n, i) => `<option value="${i}" ${i === SLIDE ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    <select class="t" id="pJump" style="width:auto">${['Ringkasan', ...tabs.map(t => t.letter + '. ' + shortTitle(t)), ...(V.photos.length ? ['Galeri Gambar'] : [])].map((n, i) => `<option value="${i}" ${i === SLIDE ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
     <button class="btn ghost" id="pNext">▶</button>
     <button class="btn ghost" onclick="window.print()">Cetak</button>
     <a class="btn ghost" href="#/v/${esc(V.id)}">Kembali</a>
